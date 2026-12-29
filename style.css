@@ -1,0 +1,231 @@
+:root {
+  --ink: #f2efe9;
+  --muted: rgba(242, 239, 233, 0.66);
+  --surface: rgba(14, 15, 19, 0.62);
+  --border: rgba(242, 239, 233, 0.14);
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #06070a;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#sceneCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.hud-top {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.caption {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 44ch;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+.top-right {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.quiet-btn {
+  appearance: none;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.quiet-btn:hover {
+  background: rgba(24, 26, 32, 0.78);
+  border-color: rgba(242, 239, 233, 0.28);
+}
+
+.agent-card {
+  position: fixed;
+  top: 120px;
+  right: 24px;
+  width: 280px;
+  background: rgba(12, 13, 18, 0.76);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  z-index: 10;
+}
+
+.agent-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.agent-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #f5b84b;
+}
+
+.agent-top strong {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-card p {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.close-x {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.dive-rail {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  z-index: 10;
+}
+
+.dive-rail input {
+  width: 120px;
+  accent-color: #f2efe9;
+}
+
+.scene-dock {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  z-index: 10;
+}
+
+.dock-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.dock-btn:hover { color: var(--ink); }
+
+.dock-btn.is-on {
+  background: var(--ink);
+  color: #0b0c0f;
+}
+
+.dock-btn kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  opacity: 0.65;
+}
+
+@media (max-width: 860px) {
+  h1 { font-size: 30px; }
+  .hud-top { top: 16px; left: 16px; right: 16px; }
+  .scene-dock { left: 16px; bottom: 16px; }
+  .dive-rail { right: 16px; bottom: 72px; }
+}
